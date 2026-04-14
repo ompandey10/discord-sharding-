@@ -1,0 +1,128 @@
+SCENARIO 1: Normal day
+
+ UserShardManager 
+Time taken: 0.006 seconds
+Shard 0: 1660 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 1712 messages (50.8%)
+  WARNING: Shard 1 has 50.8% load - HOTSPOT
+Shard 2: 1628 messages (32.6%)
+Total messages processed: 5000
+
+ ChannelShardManager 
+Time taken: 0.0059 seconds
+Shard 0: 1582 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 1666 messages (51.3%)
+  WARNING: Shard 1 has 51.3% load - HOTSPOT
+Shard 2: 1752 messages (35.0%)
+Total messages processed: 5000
+
+ HashShardManager 
+Time taken: 0.009 seconds
+Shard 0: 1840 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 1305 messages (41.5%)
+Shard 2: 1855 messages (37.1%)
+Total messages processed: 5000
+
+
+SCENARIO 2: Viral channel (channel_id=1 gets 4000 of 5000 messages)
+
+ UserShardManager - Normal 
+Time taken: 0.0009 seconds
+Shard 0: 367 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 312 messages (45.9%)
+Shard 2: 321 messages (32.1%)
+Total messages processed: 1000
+
+ UserShardManager - Spike 
+Time taken: 0.003 seconds
+Shard 0: 1708 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 1635 messages (48.9%)
+Shard 2: 1657 messages (33.1%)
+Total messages processed: 5000
+
+ ChannelShardManager - Normal 
+Time taken: 0.0011 seconds
+Shard 0: 314 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 331 messages (51.3%)
+  WARNING: Shard 1 has 51.3% load - HOTSPOT
+Shard 2: 355 messages (35.5%)
+Total messages processed: 1000
+
+ ChannelShardManager - Spike 
+Time taken: 0.0038 seconds
+Shard 0: 314 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 4331 messages (93.2%)
+  WARNING: Shard 1 has 93.2% load - HOTSPOT
+Shard 2: 355 messages (7.1%)
+Total messages processed: 5000
+
+ HashShardManager - Normal 
+Time taken: 0.0017 seconds
+Shard 0: 378 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 260 messages (40.8%)
+Shard 2: 362 messages (36.2%)
+Total messages processed: 1000
+
+ HashShardManager - Spike 
+Time taken: 0.006 seconds
+Shard 0: 378 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 4260 messages (91.8%)
+  WARNING: Shard 1 has 91.8% load - HOTSPOT
+Shard 2: 362 messages (7.2%)
+Total messages processed: 5000
+
+
+SCENARIO 3: Extreme spike (user_id=1 AND channel_id=1 for ALL 5000 messages)
+
+ UserShardManager 
+Time taken: 0.0026 seconds
+Shard 0: 0 messages (0.0%)
+Shard 1: 5000 messages (100.0%)
+  WARNING: Shard 1 has 100.0% load - HOTSPOT
+Shard 2: 0 messages (0.0%)
+Total messages processed: 5000
+
+ ChannelShardManager 
+Time taken: 0.0034 seconds
+Shard 0: 0 messages (0.0%)
+Shard 1: 5000 messages (100.0%)
+  WARNING: Shard 1 has 100.0% load - HOTSPOT
+Shard 2: 0 messages (0.0%)
+Total messages processed: 5000
+
+ HashShardManager 
+Time taken: 0.0059 seconds
+Shard 0: 0 messages (0.0%)
+Shard 1: 5000 messages (100.0%)
+  WARNING: Shard 1 has 100.0% load - HOTSPOT
+Shard 2: 0 messages (0.0%)
+Total messages processed: 5000
+
+
+SHARD FAILURE SIMULATION
+
+ HashShardManager - Pre-failure 
+Time taken: 0.0016 seconds
+Shard 0: 344 messages (100.0%)
+  WARNING: Shard 0 has 100.0% load - HOTSPOT
+Shard 1: 287 messages (45.5%)
+Shard 2: 369 messages (36.9%)
+Total messages processed: 1000
+Total messages before failure: 1000
+Shard 0 is now DOWN.
+
+Attempting to access messages after shard failure:
+Shard 0 is unavailable - data lost for this shard.
+Shard 1: 287 messages accessible
+Shard 2: 369 messages accessible
+Total accessible messages after failure: 656
+Messages lost due to shard failure: 344
